@@ -1,0 +1,111 @@
+@import 'tailwindcss';
+
+@theme {
+  --font-sans: 'Manrope', ui-sans-serif, system-ui, sans-serif;
+  --font-display: 'Oswald', 'Manrope', ui-sans-serif, sans-serif;
+
+  --color-ink: #14202b;
+  --color-flap: #223343;
+  --color-flap-edge: #0d1720;
+  --color-amber: #f2b138;
+  --color-amber-dim: #8a6a2a;
+
+  --color-paper: #edf0ee;
+  --color-surface: #ffffff;
+  --color-line: #d8ded9;
+  --color-muted: #64748b;
+
+  --color-citta: #0e6e63;
+  --color-mare: #1c7bb8;
+  --color-montagna: #6e7f5a;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--color-paper);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  overscroll-behavior-y: none;
+}
+
+button {
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-amber);
+  outline-offset: 2px;
+}
+
+.flap {
+  display: inline-block;
+  min-width: 0.62em;
+  text-align: center;
+  color: var(--color-amber);
+  background: linear-gradient(
+    180deg,
+    var(--color-flap) 0%,
+    var(--color-flap) 49.5%,
+    var(--color-flap-edge) 50%,
+    var(--color-flap) 50.5%,
+    var(--color-flap) 100%
+  );
+  border-radius: 2px;
+  padding: 0.04em 0.05em;
+  margin-right: 0.045em;
+  line-height: 1.05;
+  font-variant-ligatures: none;
+}
+
+.flap--space {
+  background: transparent;
+  min-width: 0.32em;
+}
+
+.flap--settling {
+  color: #ffd77a;
+}
+
+.safe-top {
+  padding-top: max(env(safe-area-inset-top), 0.75rem);
+}
+
+.safe-bottom {
+  padding-bottom: max(env(safe-area-inset-bottom), 0.5rem);
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+@keyframes sheet-up {
+  from {
+    transform: translateY(100%);
+  }
+  to {
+    transform: translateY(0);
+  }
+}
+
+.sheet-enter {
+  animation: sheet-up 0.22s cubic-bezier(0.32, 0.72, 0, 1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sheet-enter {
+    animation: none;
+  }
+}
