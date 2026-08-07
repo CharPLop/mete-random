@@ -53,7 +53,7 @@ export function DestinationForm({ open, editing, onClose }: DestinationFormProps
   };
 
   const fieldClass =
-    'w-full rounded-xl border border-line bg-surface px-4 py-3 text-base outline-none placeholder:text-muted/60';
+    'w-full rounded-xl border border-line bg-surface px-4 py-3 text-base text-fg outline-none placeholder:text-muted/60';
   const legendClass = 'mb-2 block text-xs font-bold uppercase tracking-wider text-muted';
 
   return (
@@ -65,7 +65,7 @@ export function DestinationForm({ open, editing, onClose }: DestinationFormProps
         <button
           type="button"
           onClick={handleSave}
-          className="mb-2 w-full rounded-2xl bg-ink py-4 font-display text-lg font-medium uppercase tracking-wide text-amber"
+          className="mb-2 w-full rounded-2xl bg-accent py-4 font-display text-lg uppercase tracking-wide text-accent-fg"
         >
           {editing ? 'Salva' : 'Aggiungi'}
         </button>
@@ -113,7 +113,7 @@ export function DestinationForm({ open, editing, onClose }: DestinationFormProps
                 type="button"
                 onClick={() => setCategory(c)}
                 className={`rounded-xl border py-3 text-sm font-semibold ${
-                  category === c ? 'border-ink bg-ink text-white' : 'border-line bg-surface'
+                  category === c ? 'border-accent bg-accent text-accent-fg' : 'border-line bg-surface text-fg'
                 }`}
               >
                 {CATEGORY_LABEL[c]}
@@ -131,7 +131,7 @@ export function DestinationForm({ open, editing, onClose }: DestinationFormProps
                 type="button"
                 onClick={() => setScope(s)}
                 className={`rounded-xl border py-3 text-sm font-semibold ${
-                  scope === s ? 'border-ink bg-ink text-white' : 'border-line bg-surface'
+                  scope === s ? 'border-accent bg-accent text-accent-fg' : 'border-line bg-surface text-fg'
                 }`}
               >
                 {SCOPE_LABEL[s]}
@@ -149,7 +149,7 @@ export function DestinationForm({ open, editing, onClose }: DestinationFormProps
                 type="button"
                 onClick={() => setPriority(p)}
                 className={`rounded-xl border py-3 text-sm font-semibold ${
-                  priority === p ? 'border-ink bg-ink text-white' : 'border-line bg-surface'
+                  priority === p ? 'border-accent bg-accent text-accent-fg' : 'border-line bg-surface text-fg'
                 }`}
               >
                 {PRIORITY_LABEL[p]}
@@ -166,14 +166,14 @@ export function DestinationForm({ open, editing, onClose }: DestinationFormProps
           onClick={() => setVisited(!visited)}
           className="flex w-full items-center justify-between rounded-xl border border-line bg-surface px-4 py-3"
         >
-          <span className="text-sm font-semibold">Ci sono gia stato</span>
+          <span className="text-sm font-semibold text-fg">Ci sono gia stato</span>
           <span
             className={`relative h-7 w-12 rounded-full transition-colors ${
-              visited ? 'bg-citta' : 'bg-line'
+              visited ? 'bg-accent' : 'bg-line'
             }`}
           >
             <span
-              className={`absolute top-1 h-5 w-5 rounded-full bg-white transition-all ${
+              className={`absolute top-1 h-5 w-5 rounded-full bg-surface transition-all ${
                 visited ? 'left-6' : 'left-1'
               }`}
             />
@@ -194,7 +194,7 @@ export function DestinationForm({ open, editing, onClose }: DestinationFormProps
         </div>
 
         {error && (
-          <p className="rounded-xl bg-amber/20 px-4 py-3 text-sm font-semibold text-ink">{error}</p>
+          <p className="rounded-xl bg-accent/20 px-4 py-3 text-sm font-semibold text-fg">{error}</p>
         )}
       </div>
     </Sheet>

@@ -5,6 +5,8 @@ import { filterPool, pickWeighted, pushRecent } from '../lib/pick';
 import { cleanName, toSlug } from '../lib/slug';
 import { idbStorage } from '../lib/storage';
 import type { Destination, DestinationInput, Filters } from '../types/destination';
+import { DEFAULT_THEME } from '../types/theme';
+import type { ThemeId } from '../types/theme';
 
 export type SaveResult =
   | { ok: true; item: Destination }
@@ -18,9 +20,11 @@ interface AppState {
   resultId: string | null;
   /** id selezionati per l'estrazione personalizzata */
   selectionIds: string[];
+  theme: ThemeId;
   hydrated: boolean;
 
   setHydrated: () => void;
+  setTheme: (theme: ThemeId) => void;
   setFilters: (patch: Partial<Filters>) => void;
 
   addDestination: (input: DestinationInput) => SaveResult;
@@ -59,9 +63,12 @@ export const useAppStore = create<AppState>()(
       recentIds: [],
       resultId: null,
       selectionIds: [],
+      theme: DEFAULT_THEME,
       hydrated: false,
 
       setHydrated: () => setState({ hydrated: true }),
+
+      setTheme: (theme) => setState({ theme }),
 
       setFilters: (patch) =>
         setState((state) => ({ filters: { ...state.filters, ...patch } })),
@@ -165,6 +172,7 @@ export const useAppStore = create<AppState>()(
         destinations: state.destinations,
         filters: state.filters,
         recentIds: state.recentIds,
+        theme: state.theme,
       }),
       onRehydrateStorage: () => (state) => {
         if (!state) return;

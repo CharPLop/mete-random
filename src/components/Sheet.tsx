@@ -31,11 +31,11 @@ export function Sheet({ open, title, onClose, children, footer }: SheetProps) {
         type="button"
         aria-label="Chiudi"
         onClick={onClose}
-        className="absolute inset-0 bg-ink/50"
+        className="absolute inset-0 bg-black/55"
       />
-      <div className="sheet-enter relative flex max-h-[88vh] flex-col rounded-t-3xl bg-paper">
+      <div className="sheet-enter relative flex max-h-[88vh] flex-col rounded-t-3xl bg-bg">
         <header className="flex items-center justify-between border-b border-line px-5 py-4">
-          <h2 className="font-display text-xl font-medium uppercase tracking-wide">{title}</h2>
+          <h2 className="font-display text-xl uppercase tracking-wide text-fg">{title}</h2>
           <button
             type="button"
             onClick={onClose}

@@ -1,5 +1,6 @@
 import { useMemo, useState } from 'react';
 import { Chip } from '../components/Chip';
+import { ScreenHeader } from '../components/ScreenHeader';
 import { DestinationForm } from '../components/DestinationForm';
 import { toSlug } from '../lib/slug';
 import { useAppStore } from '../store/useAppStore';
@@ -13,7 +14,11 @@ const TABS: ReadonlyArray<{ id: CategoryFilter; label: string }> = [
   { id: 'montagna', label: 'Montagna' },
 ];
 
-export function ListScreen() {
+interface ListScreenProps {
+  onBack: () => void;
+}
+
+export function ListScreen({ onBack }: ListScreenProps) {
   const destinations = useAppStore((s) => s.destinations);
   const toggleVisited = useAppStore((s) => s.toggleVisited);
   const removeDestination = useAppStore((s) => s.removeDestination);
@@ -54,21 +59,12 @@ export function ListScreen() {
   };
 
   return (
-    <div className="mx-auto max-w-md pb-28">
-      <header className="safe-top sticky top-0 z-20 bg-paper/95 px-4 pb-3 backdrop-blur">
-        <div className="mb-3 flex items-center justify-between">
-          <h1 className="font-display text-2xl font-medium uppercase tracking-wide">Mete</h1>
-          <button
-            type="button"
-            onClick={openNew}
-            className="rounded-full bg-ink px-4 py-2 text-sm font-semibold text-amber"
-          >
-            + Aggiungi
-          </button>
-        </div>
+    <div className="mx-auto max-w-md pb-10">
+      <header className="safe-top sticky top-0 z-20 bg-bg/95 px-4 pb-3 backdrop-blur">
+        <ScreenHeader title="Mete" onBack={onBack} action={{ label: '+ Aggiungi', onClick: openNew }} />
 
         <input
-          className="mb-3 w-full rounded-xl border border-line bg-surface px-4 py-3 text-base outline-none"
+          className="mb-3 w-full rounded-xl border border-line bg-surface px-4 py-3 text-base text-fg outline-none"
           value={query}
           onChange={(e) => setQuery(e.target.value)}
           placeholder="Cerca meta o paese"
@@ -99,7 +95,7 @@ export function ListScreen() {
 
             <button type="button" onClick={() => openEdit(d)} className="min-w-0 flex-1 text-left">
               <span
-                className={`block truncate font-semibold ${d.visited ? 'text-muted line-through decoration-line' : ''}`}
+                className={`block truncate font-semibold ${d.visited ? 'text-muted line-through decoration-line' : 'text-fg'}`}
               >
                 {d.name}
               </span>
@@ -113,7 +109,7 @@ export function ListScreen() {
               onClick={() => toggleVisited(d.id)}
               aria-label={d.visited ? 'Segna come da fare' : 'Segna come visitata'}
               className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-full border-2 ${
-                d.visited ? 'border-citta bg-citta text-white' : 'border-line text-line'
+                d.visited ? 'border-accent bg-accent text-accent-fg' : 'border-line text-line'
               }`}
             >
               <svg viewBox="0 0 24 24" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="3">

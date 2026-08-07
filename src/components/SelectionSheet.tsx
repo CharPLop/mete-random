@@ -57,7 +57,7 @@ export function SelectionSheet({ open, onClose, onConfirm }: SelectionSheetProps
             type="button"
             onClick={() => onConfirm(selectionIds)}
             disabled={count < 2}
-            className="flex-1 rounded-2xl bg-ink py-4 font-display text-lg font-medium uppercase tracking-wide text-amber disabled:opacity-40"
+            className="flex-1 rounded-2xl bg-accent py-4 font-display text-lg uppercase tracking-wide text-accent-fg disabled:opacity-40"
           >
             {count < 2 ? 'Scegline almeno 2' : `Pesca tra ${count}`}
           </button>
@@ -65,7 +65,7 @@ export function SelectionSheet({ open, onClose, onConfirm }: SelectionSheetProps
       }
     >
       <input
-        className="mb-3 w-full rounded-xl border border-line bg-surface px-4 py-3 text-base outline-none"
+        className="mb-3 w-full rounded-xl border border-line bg-surface px-4 py-3 text-base text-fg outline-none"
         value={query}
         onChange={(e) => setQuery(e.target.value)}
         placeholder="Cerca meta o paese"
@@ -79,7 +79,7 @@ export function SelectionSheet({ open, onClose, onConfirm }: SelectionSheetProps
             type="button"
             onClick={() => setTab(t.id)}
             className={`shrink-0 rounded-full border px-3.5 py-2 text-sm font-semibold ${
-              tab === t.id ? 'border-ink bg-ink text-white' : 'border-line bg-surface text-muted'
+              tab === t.id ? 'border-accent bg-accent text-accent-fg' : 'border-line bg-surface text-muted'
             }`}
           >
             {t.label}
@@ -96,12 +96,12 @@ export function SelectionSheet({ open, onClose, onConfirm }: SelectionSheetProps
                 type="button"
                 onClick={() => toggleSelection(d.id)}
                 className={`flex w-full items-center gap-3 rounded-xl border px-4 py-3 text-left ${
-                  checked ? 'border-ink bg-ink/5' : 'border-line bg-surface'
+                  checked ? 'border-accent bg-accent/10' : 'border-line bg-surface'
                 }`}
               >
                 <span
                   className={`flex h-6 w-6 shrink-0 items-center justify-center rounded-md border-2 ${
-                    checked ? 'border-ink bg-ink text-white' : 'border-line'
+                    checked ? 'border-accent bg-accent text-accent-fg' : 'border-line'
                   }`}
                 >
                   {checked && (
@@ -111,7 +111,7 @@ export function SelectionSheet({ open, onClose, onConfirm }: SelectionSheetProps
                   )}
                 </span>
                 <span className="min-w-0 flex-1">
-                  <span className="block truncate font-semibold">{d.name}</span>
+                  <span className="block truncate font-semibold text-fg">{d.name}</span>
                   <span className="block truncate text-xs text-muted">
                     {CATEGORY_LABEL[d.category]} · {SCOPE_LABEL[d.scope]} · {d.country}
                     {d.visited ? ' · gia visitata' : ''}

@@ -1,23 +1,73 @@
 @import 'tailwindcss';
 
 @theme {
-  --font-sans: 'Manrope', ui-sans-serif, system-ui, sans-serif;
-  --font-display: 'Oswald', 'Manrope', ui-sans-serif, sans-serif;
+  /* i valori qui sono i default (tema "tabellone"); ogni tema li sovrascrive sotto */
+  --font-sans: 'IBM Plex Mono', ui-monospace, monospace;
+  --font-display: 'Oswald', ui-sans-serif, sans-serif;
 
-  --color-ink: #14202b;
-  --color-flap: #223343;
-  --color-flap-edge: #0d1720;
-  --color-amber: #f2b138;
-  --color-amber-dim: #8a6a2a;
+  --color-bg: #0e1922;
+  --color-surface: #16242f;
+  --color-line: #1f303d;
+  --color-fg: #e8f0f5;
+  --color-muted: #64798a;
+  --color-accent: #f2b138;
+  --color-accent-fg: #0e1922;
+  --color-accent-deep: #b98423;
 
-  --color-paper: #edf0ee;
-  --color-surface: #ffffff;
-  --color-line: #d8ded9;
-  --color-muted: #64748b;
+  --color-citta: #f2b138;
+  --color-mare: #4fb0d8;
+  --color-montagna: #9bbf6a;
+}
 
-  --color-citta: #0e6e63;
-  --color-mare: #1c7bb8;
-  --color-montagna: #6e7f5a;
+/* ---------- 1a · TABELLONE ---------- */
+[data-theme='tabellone'] {
+  --font-sans: 'IBM Plex Mono', ui-monospace, monospace;
+  --font-display: 'Oswald', ui-sans-serif, sans-serif;
+  --color-bg: #0e1922;
+  --color-surface: #16242f;
+  --color-line: #1f303d;
+  --color-fg: #e8f0f5;
+  --color-muted: #64798a;
+  --color-accent: #f2b138;
+  --color-accent-fg: #0e1922;
+  --color-accent-deep: #b98423;
+  --color-citta: #f2b138;
+  --color-mare: #4fb0d8;
+  --color-montagna: #9bbf6a;
+}
+
+/* ---------- 1b · BIGLIETTO ---------- */
+[data-theme='biglietto'] {
+  --font-sans: 'Archivo', ui-sans-serif, system-ui, sans-serif;
+  --font-display: 'Instrument Serif', ui-serif, Georgia, serif;
+  --color-bg: #f3eee4;
+  --color-surface: #fffdf8;
+  --color-line: #ded3c1;
+  --color-fg: #17130f;
+  --color-muted: #8a7f72;
+  --color-accent: #b23a22;
+  --color-accent-fg: #fffdf8;
+  --color-accent-deep: #8d2d1a;
+  --color-citta: #2c4a6e;
+  --color-mare: #3a7d8c;
+  --color-montagna: #6d7f4a;
+}
+
+/* ---------- 1c · COLPO DI COLORE ---------- */
+[data-theme='colore'] {
+  --font-sans: 'Space Grotesk', ui-sans-serif, system-ui, sans-serif;
+  --font-display: 'Anton', ui-sans-serif, sans-serif;
+  --color-bg: #0a0a0a;
+  --color-surface: #161616;
+  --color-line: #2a2a2a;
+  --color-fg: #f2f2f2;
+  --color-muted: #6e6e6e;
+  --color-accent: #f2f2f2;
+  --color-accent-fg: #0a0a0a;
+  --color-accent-deep: #c9c9c9;
+  --color-citta: #ff4a1c;
+  --color-mare: #14b8d4;
+  --color-montagna: #c3f53c;
 }
 
 html,
@@ -28,11 +78,12 @@ body,
 
 body {
   margin: 0;
-  background: var(--color-paper);
-  color: var(--color-ink);
+  background: var(--color-bg);
+  color: var(--color-fg);
   font-family: var(--font-sans);
   -webkit-font-smoothing: antialiased;
   overscroll-behavior-y: none;
+  transition: background-color 0.35s ease;
 }
 
 button {
@@ -40,38 +91,14 @@ button {
   touch-action: manipulation;
 }
 
+input,
+textarea {
+  font-family: inherit;
+}
+
 :focus-visible {
-  outline: 2px solid var(--color-amber);
+  outline: 2px solid var(--color-accent);
   outline-offset: 2px;
-}
-
-.flap {
-  display: inline-block;
-  min-width: 0.62em;
-  text-align: center;
-  color: var(--color-amber);
-  background: linear-gradient(
-    180deg,
-    var(--color-flap) 0%,
-    var(--color-flap) 49.5%,
-    var(--color-flap-edge) 50%,
-    var(--color-flap) 50.5%,
-    var(--color-flap) 100%
-  );
-  border-radius: 2px;
-  padding: 0.04em 0.05em;
-  margin-right: 0.045em;
-  line-height: 1.05;
-  font-variant-ligatures: none;
-}
-
-.flap--space {
-  background: transparent;
-  min-width: 0.32em;
-}
-
-.flap--settling {
-  color: #ffd77a;
 }
 
 .safe-top {
@@ -79,7 +106,7 @@ button {
 }
 
 .safe-bottom {
-  padding-bottom: max(env(safe-area-inset-bottom), 0.5rem);
+  padding-bottom: max(env(safe-area-inset-bottom), 0.75rem);
 }
 
 .no-scrollbar::-webkit-scrollbar {
@@ -91,7 +118,87 @@ button {
   scrollbar-width: none;
 }
 
-@keyframes sheet-up {
+/* ---------- animazioni ---------- */
+@keyframes flap {
+  0% {
+    transform: rotateX(-92deg);
+    opacity: 0;
+  }
+  55% {
+    transform: rotateX(14deg);
+    opacity: 1;
+  }
+  80% {
+    transform: rotateX(-6deg);
+  }
+  100% {
+    transform: rotateX(0);
+  }
+}
+
+@keyframes flick {
+  0%,
+  100% {
+    opacity: 0.22;
+  }
+  50% {
+    opacity: 0.55;
+  }
+}
+
+@keyframes flickFast {
+  0%,
+  100% {
+    opacity: 0.35;
+  }
+  50% {
+    opacity: 0.9;
+  }
+}
+
+@keyframes stampIn {
+  0% {
+    transform: scale(1.7) rotate(-14deg);
+    opacity: 0;
+  }
+  60% {
+    transform: scale(0.95) rotate(-4deg);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(1) rotate(-4deg);
+    opacity: 1;
+  }
+}
+
+@keyframes riseIn {
+  0% {
+    transform: translateY(26px);
+    opacity: 0;
+  }
+  100% {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+@keyframes slamIn {
+  0% {
+    transform: scale(2.3);
+    opacity: 0;
+    letter-spacing: 0.28em;
+  }
+  70% {
+    opacity: 1;
+  }
+  100% {
+    transform: scale(1);
+    opacity: 1;
+    letter-spacing: -0.035em;
+  }
+}
+
+@keyframes sheetUp {
   from {
     transform: translateY(100%);
   }
@@ -101,11 +208,43 @@ button {
 }
 
 .sheet-enter {
-  animation: sheet-up 0.22s cubic-bezier(0.32, 0.72, 0, 1);
+  animation: sheetUp 0.22s cubic-bezier(0.32, 0.72, 0, 1);
+}
+
+.anim-rise {
+  animation: riseIn 0.4s ease both;
+}
+
+.anim-slam {
+  animation: slamIn 0.42s cubic-bezier(0.15, 1.1, 0.3, 1) both;
+  transform-origin: left center;
+}
+
+.anim-stamp {
+  animation: stampIn 0.38s cubic-bezier(0.2, 1.4, 0.4, 1) 0.35s both;
+}
+
+.anim-flick {
+  animation: flick 1.9s ease-in-out infinite;
+}
+
+.anim-flick-fast {
+  animation: flickFast 0.16s linear infinite;
+}
+
+.flap-tile {
+  animation: flap 0.42s cubic-bezier(0.3, 0.9, 0.3, 1.1) both;
+  transform-origin: center top;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .sheet-enter {
-    animation: none;
+  .sheet-enter,
+  .anim-rise,
+  .anim-slam,
+  .anim-stamp,
+  .anim-flick,
+  .anim-flick-fast,
+  .flap-tile {
+    animation: none !important;
   }
 }
